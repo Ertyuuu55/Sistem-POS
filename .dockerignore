@@ -1,0 +1,15 @@
+laravel/vendor/
+laravel/node_modules/
+laravel/storage/*.key
+laravel/storage/framework/cache/*
+laravel/storage/framework/sessions/*
+laravel/storage/framework/views/*
+laravel/storage/logs/*
+laravel/public/storage
+laravel/.env
+.git/
+.github/
+.idea/
+.vscode/
+.agents/
+.gemini/

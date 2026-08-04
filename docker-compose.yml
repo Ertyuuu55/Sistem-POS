@@ -1,33 +1,47 @@
 services:
-  laravel:
+  app:
     build:
       context: .
       dockerfile: Dockerfile
-    working_dir: /app
+    container_name: pos_laravel_app
+    restart: unless-stopped
     ports:
       - "8000:8000"
     volumes:
-     - ./laravel:/app
+      - ./laravel:/app/laravel
     environment:
+      - APP_NAME=POSApp
       - APP_ENV=local
       - APP_DEBUG=true
+      - APP_URL=http://localhost:8000
+      - DB_CONNECTION=mysql
       - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_DATABASE=pos_db
+      - DB_USERNAME=pos_user
+      - DB_PASSWORD=pos_password
     depends_on:
-      - mysql
-    command: sleep infinity
+      mysql:
+        condition: service_healthy
 
   mysql:
-    image: mysql:latest
+    image: mysql:8.0
+    container_name: pos_mysql_db
     restart: unless-stopped
     environment:
-      MYSQL_DATABASE: POSdatabase
-      MYSQL_USER: admin
-      MYSQL_PASSWORD: 123456789
-      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: pos_db
+      MYSQL_USER: pos_user
+      MYSQL_PASSWORD: pos_password
+      MYSQL_ROOT_PASSWORD: rootpassword
     ports:
       - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "pos_user", "-ppos_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
 volumes:
   mysql_data:
