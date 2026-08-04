@@ -8,6 +8,7 @@ use App\Http\Controllers\ControllerMember;
 use App\Http\Controllers\ControllerPenjualan;
 use App\Http\Controllers\ControllerLaporan;
 use App\Http\Controllers\ControllerUser;
+use App\Http\Controllers\ControllerAIReorder;
 
 // Guest routes (login)
 Route::get('/login', [ControllerAuth::class, 'showLogin'])->name('login');
@@ -39,5 +40,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/laporan', [ControllerLaporan::class, 'index'])->name('laporan');
         Route::get('/laporan/stok', [ControllerLaporan::class, 'stok'])->name('laporan.stok');
         Route::get('/laporan/bulanan', [ControllerLaporan::class, 'bulanan'])->name('laporan.bulanan');
+        Route::get('/laporan/ai-reorder', [ControllerAIReorder::class, 'index'])->name('laporan.ai_reorder');
+        Route::post('/laporan/ai-reorder/update-settings', [ControllerAIReorder::class, 'updateSettings'])->name('laporan.ai_reorder.update_settings');
     });
 });

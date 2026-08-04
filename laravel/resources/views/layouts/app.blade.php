@@ -49,6 +49,9 @@
                                     <a href="{{ route('member.index') }}" class="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-md">Member</a>
                                     <a href="{{ route('user.index') }}" class="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-md">User</a>
                                     <a href="{{ route('laporan') }}" class="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-md text-orange-600">Laporan</a>
+                                    <a href="{{ route('laporan.ai_reorder') }}" class="inline-flex items-center px-3 py-2 text-sm font-semibold rounded-md {{ request()->routeIs('laporan.ai_reorder') ? 'text-purple-700 bg-purple-100' : 'text-purple-600 hover:text-purple-800 hover:bg-purple-50' }}">
+                                        ✨ AI Restok
+                                    </a>
                                 @endif
                             @endauth
                         </div>
